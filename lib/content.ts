@@ -62,86 +62,8 @@ export type WorkflowPhase = {
   image?: string;
 };
 
-// Version 2 of the agent showcase: one agent team per role (PO / BA / PM),
-// drawn as a node graph — trigger → lead agent → specialist sub-agents →
-// tools → output → human approval.
-export type TeamRoleId = "po" | "ba" | "pm";
-// "tracker" = JIRA / ClickUp as one node: in the PM flow they play the same
-// role (task tracking), so the graph shows them as interchangeable.
-export type TeamToolId = "jira" | "confluence" | "clickup" | "tracker" | "figma" | "drawio";
-export type RoleTeam = {
-  id: TeamRoleId;
-  label: string;
-  summary: string;
-  trigger: string;
-  lead: string;
-  agents: { name: string; detail: string; tool: TeamToolId }[];
-  tools: TeamToolId[];
-  output: string;
-  approval: string;
-};
-
 export type Content = {
   meta: { title: string; description: string };
-  ui: {
-    resume: string;
-    navHome: string;
-    navSkills: string;
-    navWork: string;
-    navAi: string;
-    navCareer: string;
-    navContact: string;
-    heroStatus: string;
-    heroRatingNote: string;
-    heroCtaPrimary: string;
-    heroCtaSecondary: string;
-    heroBasedInLabel: string;
-    heroLinkedin: string;
-    workedWithLabel: string;
-    workSectionLabel: string;
-    workTitle: string;
-    workSubtitle: string;
-    caseStatusLive: string;
-    caseStatusShipped: string;
-    problemLabel: string;
-    approachLabel: string;
-    outcomeLabel: string;
-    differentiatorLabel: string;
-    differentiatorTitle: string;
-    differentiatorSubtitle: string;
-    agentHuman: string;
-    agentOrchestrator: string;
-    agentOwner: string;
-    agentInput: string;
-    agentRuns: string;
-    agentOutputs: string;
-    agentGate: string;
-    agentEvidence: string;
-    agentPlay: string;
-    agentPause: string;
-    agentViewRoles: string;
-    agentViewLifecycle: string;
-    teamTrigger: string;
-    teamLead: string;
-    teamOutput: string;
-    teamApproval: string;
-    teamRunning: string;
-    careerLabel: string;
-    careerTitle: string;
-    careerSubtitle: string;
-    educationLabel: string;
-    educationTitle: string;
-    educationSubtitle: string;
-    educationHeading: string;
-    certificationsHeading: string;
-    toolkitLabel: string;
-    toolkitTitle: string;
-    domainsLabel: string;
-    contactLabel: string;
-    contactTitle: string;
-    contactSubtitle: string;
-    footerBuiltWith: string;
-  };
   profile: {
     name: string;
     title: string;
@@ -151,20 +73,10 @@ export type Content = {
     linkedinUrl: string;
     exitStory: string;
   };
-  // Decorative "design canvas" around the hero headline: collaborator cursors
-  // (role labels) that roam like Figma multiplayer and each post one cursor
-  // chat (`chats[i]` belongs to `cursors[i]`), plus two chat bubbles showing
-  // the AI agents at work.
-  hero: {
-    cursors: string[];
-    chats: string[];
-    bubbles: { time: string; text: string }[];
-  };
   workedWith: string[];
   statHighlights: StatHighlight[];
   caseStudies: CaseStudyContent[];
   agentWorkflow: { agents: AgentContent[]; phases: WorkflowPhase[] };
-  agentTeams: RoleTeam[];
   experience: ExperienceContent[];
   education: EducationContent[];
   certifications: CertificationContent[];
@@ -174,70 +86,9 @@ export type Content = {
 
 const en: Content = {
   meta: {
-    title: "Khang Tran — AI-Native Business Analyst & Product Owner",
+    title: "Khang Tran: AI-Native Business Analyst & Product Owner",
     description:
-      "Business Analyst & Project Manager with 4+ years of full-cycle delivery across CRM, ERP, HRM, LMS and AI-powered platforms — working with an AI agent team orchestrated by Claude Code.",
-  },
-  ui: {
-    resume: "Resume",
-    navHome: "Home",
-    navSkills: "Skills",
-    navWork: "Work",
-    navAi: "AI agents",
-    navCareer: "Career",
-    navContact: "Contact",
-    heroStatus: "Open to work",
-    heroRatingNote: "4+ years · Vietravel, AstraZeneca, KBank",
-    heroCtaPrimary: "View case studies",
-    heroCtaSecondary: "Get in touch",
-    heroBasedInLabel: "Based in",
-    heroLinkedin: "LinkedIn",
-    workedWithLabel: "Delivered enterprise projects for",
-    workSectionLabel: "Selected work",
-    workTitle: "Case studies",
-    workSubtitle:
-      "Three enterprise delivery engagements spanning CRM, LMS, and campaign platforms — from requirements through go-live.",
-    caseStatusLive: "Live",
-    caseStatusShipped: "Shipped",
-    problemLabel: "Problem",
-    approachLabel: "Approach",
-    outcomeLabel: "Outcome",
-    differentiatorLabel: "AI agent team",
-    differentiatorTitle: "One BA/PM, six AI agents, the full delivery lifecycle",
-    differentiatorSubtitle:
-      "I orchestrate specialised agents with Claude Code across discovery, analysis, design, delivery, testing and go-live. Agents draft, analyse and keep JIRA / ClickUp in sync — every phase ends with a human checkpoint where I make the call.",
-    agentHuman: "Khang — BA · PM · PO",
-    agentOrchestrator: "Claude Code · orchestrator",
-    agentOwner: "Led by",
-    agentInput: "Input",
-    agentRuns: "Agents at work",
-    agentOutputs: "Artifacts",
-    agentGate: "Human checkpoint",
-    agentEvidence: "From my projects",
-    agentPlay: "Auto-play",
-    agentPause: "Pause",
-    agentViewRoles: "Team by role",
-    agentViewLifecycle: "Full lifecycle",
-    teamTrigger: "Trigger",
-    teamLead: "Lead agent · Claude Code",
-    teamOutput: "Output",
-    teamApproval: "Human approval",
-    teamRunning: "Running",
-    careerLabel: "Career",
-    careerTitle: "My journey through delivery",
-    careerSubtitle: "Pick a year to see what I was leading at the time.",
-    educationLabel: "Credentials",
-    educationTitle: "Education & certifications",
-    educationSubtitle: "Formal training behind the delivery work above.",
-    educationHeading: "Education",
-    certificationsHeading: "Certifications",
-    toolkitLabel: "Toolkit",
-    toolkitTitle: "Skills & competencies",
-    domainsLabel: "Domains",
-    contactLabel: "Let's talk",
-    contactTitle: "Open to Business Analyst, Project Manager & Product Owner roles",
-    contactSubtitle: "Happy to walk through any of the case studies or the agent workflow in more detail.",
-    footerBuiltWith: "Built with Next.js & Tailwind",
+      "Business Analyst & Project Manager with 4+ years of full-cycle delivery across CRM, ERP, HRM, LMS and AI-powered platforms, working with an AI agent team orchestrated by Claude Code.",
   },
   profile: {
     name: "Khang Tran",
@@ -247,28 +98,7 @@ const en: Content = {
     phone: "+84 352 121 181",
     linkedinUrl: "https://linkedin.com/in/tdkhang278",
     exitStory:
-      "4+ years of full-cycle software delivery across CRM, ERP, HRM, LMS and AI-powered platforms — from requirement elicitation and FIT/GAP to UAT and go-live for AstraZeneca, Mobifone, De Heus Vietnam and Vietravel. I run Claude Code daily to automate documentation and task tracking.",
-  },
-  hero: {
-    cursors: ["Stakeholder", "Developer", "UX Designer", "QA Lead", "Vendor", "Sponsor"],
-    chats: [
-      "Can we sync booking data into the CRM?",
-      "API contract looks good",
-      "Flow updated in Figma",
-      "UAT cases ready for review",
-      "Estimate for the CR is ready",
-      "Approved — let's go",
-    ],
-    bubbles: [
-      {
-        time: "just now",
-        text: "BA Agent drafted the BRD and user stories — I reviewed and signed off.",
-      },
-      {
-        time: "just now",
-        text: "PM Agent synced new tasks to JIRA and ClickUp from Claude Code.",
-      },
-    ],
+      "4+ years of full-cycle software delivery across CRM, ERP, HRM, LMS and AI-powered platforms, from requirement elicitation and FIT/GAP to UAT and go-live for AstraZeneca, Mobifone, De Heus Vietnam and Vietravel. I run Claude Code daily to automate documentation and task tracking.",
   },
   workedWith: ["Vietravel", "AstraZeneca", "Mobifone", "De Heus Vietnam", "KBank Vietnam"],
   statHighlights: [
@@ -307,7 +137,7 @@ const en: Content = {
       team: "7 (1 PM/BA, 2 BE, 2 FE, 1 UI/UX, 1 QA)",
       heroMetric: "MVP in 10 weeks · 92% UAT satisfaction · 300+ employees",
       problem:
-        "AstraZeneca Vietnam needed an internal LMS for training, compliance, and onboarding — with personalized learning paths, certification workflows, progress tracking, and AI-assisted learner support — on a tight timeline.",
+        "AstraZeneca Vietnam needed an internal LMS for training, compliance, and onboarding, with personalized learning paths, certification workflows, progress tracking, and AI-assisted learner support, on a tight timeline.",
       approach:
         "Drove requirements across HR, Product, Marketing, and Commex teams; integrated SSO and HR data sync so the LMS plugged directly into existing employee systems. Ran the build as Project Manager with JIRA, Confluence, and Figma, adding an AI chatbot and personalized learning paths to the MVP.",
       outcome:
@@ -319,7 +149,7 @@ const en: Content = {
     {
       slug: "kbank-lucky-draw",
       client: "KBank Vietnam",
-      title: `Lucky Draw System — "KBank Thưởng Vàng"`,
+      title: `Lucky Draw System: "KBank Thưởng Vàng"`,
       role: "Project Manager · Bliss Digital",
       period: "Sep 2024 – Jan 2025",
       team: "4 (1 PM/BA, 1 BE, 1 FE, 1 UI/UX)",
@@ -327,7 +157,7 @@ const en: Content = {
       problem:
         "KBank Vietnam needed a transparent, auditable lucky-draw system for a gold reward campaign operating at national scale, with compliance constraints on how customer records were processed.",
       approach:
-        "Aligned requirements directly with KBank stakeholders against campaign goals and compliance requirements. Owned the full project lifecycle — planning, team coordination, stakeholder communication — with a lean team of four.",
+        "Aligned requirements directly with KBank stakeholders against campaign goals and compliance requirements. Owned the full project lifecycle: planning, team coordination, stakeholder communication: with a lean team of four.",
       outcome:
         "Delivered a transparent lucky-draw system handling 20M+ customer records, meeting both campaign and compliance requirements.",
       tags: ["Banking / B2C", "Compliance", "Stakeholder Management"],
@@ -358,7 +188,7 @@ const en: Content = {
         ],
         outputs: ["Meeting minutes", "Stakeholder map", "Vision & scope"],
         gate: "I validate scope and priorities with the business owners",
-        evidence: "Vietravel CRM — requirements gathered across Sales, Marketing and Customer Service",
+        evidence: "Vietravel CRM: requirements gathered across Sales, Marketing and Customer Service",
       },
       {
         id: "analyze",
@@ -373,7 +203,7 @@ const en: Content = {
         ],
         outputs: ["FIT/GAP matrix", "BRD / SRS", "User stories + AC"],
         gate: "I review every requirement before stakeholder sign-off",
-        evidence: "FPT IS — FIT/GAP analysis with 100% requirement fulfillment accuracy",
+        evidence: "FPT IS: FIT/GAP analysis with 100% requirement fulfillment accuracy",
       },
       {
         id: "design",
@@ -388,7 +218,7 @@ const en: Content = {
         ],
         outputs: ["BPMN flows", "Wireframes", "Data mapping & API spec"],
         gate: "Design review with the vendor and the dev team",
-        evidence: "Vietravel — integration plan connecting CRM, the Booking platform and CDP",
+        evidence: "Vietravel: integration plan connecting CRM, the Booking platform and CDP",
       },
       {
         id: "plan",
@@ -403,7 +233,7 @@ const en: Content = {
         ],
         outputs: ["JIRA / ClickUp tasks", "Sprint plan", "Weekly report & slides"],
         gate: "I approve the sprint plan and every change request",
-        evidence: "DR Digital — Agile delivery with 100% of milestones on time",
+        evidence: "DR Digital: Agile delivery with 100% of milestones on time",
       },
       {
         id: "build",
@@ -418,7 +248,7 @@ const en: Content = {
         ],
         outputs: ["Clarification log", "Change impact assessment", "Updated plan"],
         gate: "Scope changes need stakeholder approval",
-        evidence: "Vietravel — vendor collaboration on customization and change management",
+        evidence: "Vietravel: vendor collaboration on customization and change management",
       },
       {
         id: "test",
@@ -433,7 +263,7 @@ const en: Content = {
         ],
         outputs: ["Test cases", "UAT scripts", "Defect report"],
         gate: "Business users run UAT and give sign-off",
-        evidence: "AstraZeneca LMS — 92% user satisfaction in UAT",
+        evidence: "AstraZeneca LMS: 92% user satisfaction in UAT",
       },
       {
         id: "launch",
@@ -448,63 +278,10 @@ const en: Content = {
         ],
         outputs: ["Go-live checklist", "Training deck", "Release notes"],
         gate: "Go / no-go decision with the business owner",
-        evidence: "FPT IS — go-live and training for an HRM system used by 8,000+ people",
+        evidence: "FPT IS: go-live and training for an HRM system used by 8,000+ people",
       },
     ],
   },
-  agentTeams: [
-    {
-      id: "po",
-      label: "Product Owner",
-      summary: "Turns business goals and feedback into a prioritised roadmap and backlog.",
-      trigger: "Business goals & stakeholder feedback",
-      lead: "PO Lead Agent",
-      agents: [
-        { name: "Research Agent", detail: "Market research, customer personas and competitor notes", tool: "confluence" },
-        { name: "Vision Agent", detail: "Product vision, scope and success criteria", tool: "confluence" },
-        { name: "Backlog Agent", detail: "Epics broken into user stories, ranked by business value", tool: "jira" },
-        { name: "Roadmap Agent", detail: "Release roadmap and release notes", tool: "jira" },
-      ],
-      tools: ["confluence", "jira"],
-      output: "Roadmap & prioritised backlog",
-      approval: "I align priorities with stakeholders",
-    },
-    {
-      id: "ba",
-      label: "Business Analyst",
-      summary: "Turns workshops and process documents into specs teams can build from.",
-      trigger: "Workshops & meeting recordings",
-      lead: "BA Lead Agent",
-      agents: [
-        { name: "Elicitation Agent", detail: "Meeting minutes, requirement candidates and open questions", tool: "confluence" },
-        { name: "FIT/GAP Agent", detail: "Compares requirements with the target platform", tool: "confluence" },
-        { name: "Spec Writer Agent", detail: "BRD, SRS and URD drafts", tool: "confluence" },
-        { name: "Story Agent", detail: "User stories with acceptance criteria", tool: "jira" },
-        { name: "Modeling Agent", detail: "BPMN flows, wireframes and data mapping", tool: "drawio" },
-      ],
-      tools: ["confluence", "jira", "drawio"],
-      output: "BRD / SRS / user stories",
-      approval: "I review every requirement before sign-off",
-    },
-    {
-      id: "pm",
-      label: "Project Manager",
-      summary: "Keeps the plan, risks and stakeholders in sync every week.",
-      trigger: "Backlog, meetings & vendor updates",
-      lead: "PM Lead Agent",
-      agents: [
-        { name: "Minutes Agent", detail: "Meeting minutes with action items and owners", tool: "tracker" },
-        { name: "Task Sync Agent", detail: "Creates and tracks tasks in JIRA / ClickUp", tool: "tracker" },
-        { name: "Status Report Agent", detail: "Weekly project report and stakeholder slides", tool: "tracker" },
-        { name: "Risk Agent", detail: "Risk assessment and risk register updates", tool: "tracker" },
-        { name: "Change Request Agent", detail: "Scope, timeline and budget impact of each change", tool: "tracker" },
-        { name: "Go-live Agent", detail: "Go-live readiness checklist across teams", tool: "tracker" },
-      ],
-      tools: ["tracker"],
-      output: "Reports, risk & CR log, go-live checklist",
-      approval: "I approve plans, change requests and go / no-go",
-    },
-  ],
   experience: [
     {
       company: "Vietravel Tourism Joint Stock Company",
@@ -627,70 +404,9 @@ const en: Content = {
 
 const vi: Content = {
   meta: {
-    title: "Khang Tran — AI-Native Business Analyst & Product Owner",
+    title: "Khang Tran: AI-Native Business Analyst & Product Owner",
     description:
-      "Business Analyst & Project Manager với 4+ năm triển khai trọn vòng đời trên các nền tảng CRM, ERP, HRM, LMS và AI — làm việc cùng một đội AI agent điều phối bởi Claude Code.",
-  },
-  ui: {
-    resume: "CV",
-    navHome: "Trang chủ",
-    navSkills: "Kỹ năng",
-    navWork: "Dự án",
-    navAi: "AI agent",
-    navCareer: "Sự nghiệp",
-    navContact: "Liên hệ",
-    heroStatus: "Sẵn sàng nhận việc",
-    heroRatingNote: "4+ năm · Vietravel, AstraZeneca, KBank",
-    heroCtaPrimary: "Xem case study",
-    heroCtaSecondary: "Liên hệ ngay",
-    heroBasedInLabel: "Hiện đang ở",
-    heroLinkedin: "LinkedIn",
-    workedWithLabel: "Đã triển khai dự án doanh nghiệp cho",
-    workSectionLabel: "Dự án nổi bật",
-    workTitle: "Case studies",
-    workSubtitle:
-      "Ba dự án triển khai doanh nghiệp trải dài CRM, LMS và nền tảng chiến dịch — từ thu thập yêu cầu đến go-live.",
-    caseStatusLive: "Đang chạy",
-    caseStatusShipped: "Đã bàn giao",
-    problemLabel: "Vấn đề",
-    approachLabel: "Cách tiếp cận",
-    outcomeLabel: "Kết quả",
-    differentiatorLabel: "Đội AI agent",
-    differentiatorTitle: "Một BA/PM, sáu AI agent, trọn vòng đời triển khai",
-    differentiatorSubtitle:
-      "Tôi điều phối các agent chuyên trách bằng Claude Code xuyên suốt khảo sát, phân tích, thiết kế, triển khai, kiểm thử và go-live. Agent soạn thảo, phân tích và giữ JIRA / ClickUp luôn đồng bộ — mỗi giai đoạn đều kết thúc bằng một điểm duyệt do tôi quyết định.",
-    agentHuman: "Khang — BA · PM · PO",
-    agentOrchestrator: "Claude Code · điều phối",
-    agentOwner: "Phụ trách",
-    agentInput: "Đầu vào",
-    agentRuns: "Agent đang làm",
-    agentOutputs: "Sản phẩm bàn giao",
-    agentGate: "Điểm duyệt của tôi",
-    agentEvidence: "Từ dự án thực tế",
-    agentPlay: "Tự chạy",
-    agentPause: "Tạm dừng",
-    agentViewRoles: "Đội theo vai trò",
-    agentViewLifecycle: "Trọn vòng đời",
-    teamTrigger: "Kích hoạt",
-    teamLead: "Agent chính · Claude Code",
-    teamOutput: "Đầu ra",
-    teamApproval: "Tôi phê duyệt",
-    teamRunning: "Đang chạy",
-    careerLabel: "Sự nghiệp",
-    careerTitle: "Hành trình sự nghiệp",
-    careerSubtitle: "Chọn một năm để xem tôi đang phụ trách dự án nào vào thời điểm đó.",
-    educationLabel: "Bằng cấp",
-    educationTitle: "Học vấn & chứng chỉ",
-    educationSubtitle: "Nền tảng đào tạo phía sau các dự án triển khai ở trên.",
-    educationHeading: "Học vấn",
-    certificationsHeading: "Chứng chỉ",
-    toolkitLabel: "Bộ kỹ năng",
-    toolkitTitle: "Kỹ năng & năng lực",
-    domainsLabel: "Lĩnh vực",
-    contactLabel: "Cùng trao đổi",
-    contactTitle: "Sẵn sàng cho vị trí Business Analyst, Project Manager & Product Owner",
-    contactSubtitle: "Rất sẵn lòng trao đổi chi tiết hơn về các case study hoặc workflow AI agent ở trên.",
-    footerBuiltWith: "Xây dựng với Next.js & Tailwind",
+      "Business Analyst & Project Manager với 4+ năm triển khai trọn vòng đời trên các nền tảng CRM, ERP, HRM, LMS và AI, làm việc cùng một đội AI agent điều phối bởi Claude Code.",
   },
   profile: {
     name: "Khang Tran",
@@ -700,28 +416,7 @@ const vi: Content = {
     phone: "+84 352 121 181",
     linkedinUrl: "https://linkedin.com/in/tdkhang278",
     exitStory:
-      "4+ năm triển khai phần mềm trọn vòng đời trên các nền tảng CRM, ERP, HRM, LMS và AI — từ thu thập yêu cầu, phân tích FIT/GAP đến UAT và go-live cho AstraZeneca, Mobifone, De Heus Việt Nam và Vietravel. Tôi dùng Claude Code hằng ngày để tự động hóa tài liệu và theo dõi công việc.",
-  },
-  hero: {
-    cursors: ["Stakeholder", "Developer", "UX Designer", "QA Lead", "Nhà cung cấp", "Nhà tài trợ"],
-    chats: [
-      "Đồng bộ dữ liệu booking vào CRM được không?",
-      "Hợp đồng API ổn rồi nhé",
-      "Đã cập nhật flow trên Figma",
-      "Test case UAT sẵn sàng để review",
-      "Đã có estimate cho CR",
-      "Duyệt — triển khai thôi",
-    ],
-    bubbles: [
-      {
-        time: "vừa xong",
-        text: "BA Agent soạn BRD và user story — tôi rà soát và phê duyệt.",
-      },
-      {
-        time: "vừa xong",
-        text: "PM Agent đồng bộ task mới sang JIRA và ClickUp từ Claude Code.",
-      },
-    ],
+      "4+ năm triển khai phần mềm trọn vòng đời trên các nền tảng CRM, ERP, HRM, LMS và AI, từ thu thập yêu cầu, phân tích FIT/GAP đến UAT và go-live cho AstraZeneca, Mobifone, De Heus Việt Nam và Vietravel. Tôi dùng Claude Code hằng ngày để tự động hóa tài liệu và theo dõi công việc.",
   },
   workedWith: ["Vietravel", "AstraZeneca", "Mobifone", "De Heus Vietnam", "KBank Vietnam"],
   statHighlights: [
@@ -760,7 +455,7 @@ const vi: Content = {
       team: "7 (1 PM/BA, 2 BE, 2 FE, 1 UI/UX, 1 QA)",
       heroMetric: "MVP trong 10 tuần · 92% hài lòng UAT · 300+ nhân viên",
       problem:
-        "AstraZeneca Việt Nam cần một LMS nội bộ cho đào tạo, tuân thủ và hội nhập nhân viên mới — với lộ trình học cá nhân hóa, quy trình cấp chứng chỉ, theo dõi tiến độ và hỗ trợ học viên bằng AI — trong một khung thời gian gấp rút.",
+        "AstraZeneca Việt Nam cần một LMS nội bộ cho đào tạo, tuân thủ và hội nhập nhân viên mới, với lộ trình học cá nhân hóa, quy trình cấp chứng chỉ, theo dõi tiến độ và hỗ trợ học viên bằng AI, trong một khung thời gian gấp rút.",
       approach:
         "Chủ trì thu thập yêu cầu từ các phòng HR, Product, Marketing và Commex; tích hợp SSO và đồng bộ dữ liệu HR để LMS kết nối trực tiếp với hệ thống nhân sự hiện có. Điều phối quá trình xây dựng với vai trò Project Manager trên JIRA, Confluence và Figma, bổ sung chatbot AI và lộ trình học cá nhân hóa vào MVP.",
       outcome:
@@ -772,7 +467,7 @@ const vi: Content = {
     {
       slug: "kbank-lucky-draw",
       client: "KBank Việt Nam",
-      title: `Hệ thống Quay số trúng thưởng — "KBank Thưởng Vàng"`,
+      title: `Hệ thống Quay số trúng thưởng: "KBank Thưởng Vàng"`,
       role: "Project Manager · Bliss Digital",
       period: "09/2024 – 01/2025",
       team: "4 (1 PM/BA, 1 BE, 1 FE, 1 UI/UX)",
@@ -780,7 +475,7 @@ const vi: Content = {
       problem:
         "KBank Việt Nam cần một hệ thống quay số trúng thưởng minh bạch, có thể kiểm chứng cho chương trình tri ân bằng vàng vận hành ở quy mô toàn quốc, với ràng buộc tuân thủ về cách xử lý hồ sơ khách hàng.",
       approach:
-        "Làm việc trực tiếp với các bên liên quan của KBank để thống nhất yêu cầu theo mục tiêu chiến dịch và yêu cầu tuân thủ. Đảm nhận toàn bộ vòng đời dự án — lập kế hoạch, điều phối đội nhóm, giao tiếp với các bên liên quan — với một đội gọn nhẹ gồm bốn người.",
+        "Làm việc trực tiếp với các bên liên quan của KBank để thống nhất yêu cầu theo mục tiêu chiến dịch và yêu cầu tuân thủ. Đảm nhận toàn bộ vòng đời dự án: lập kế hoạch, điều phối đội nhóm, giao tiếp với các bên liên quan: với một đội gọn nhẹ gồm bốn người.",
       outcome:
         "Bàn giao hệ thống quay số trúng thưởng minh bạch, xử lý 20M+ hồ sơ khách hàng, đáp ứng cả yêu cầu chiến dịch lẫn tuân thủ.",
       tags: ["Ngân hàng / B2C", "Tuân thủ", "Quản lý các bên liên quan"],
@@ -811,7 +506,7 @@ const vi: Content = {
         ],
         outputs: ["Biên bản họp", "Bản đồ các bên liên quan", "Tầm nhìn & phạm vi"],
         gate: "Tôi xác nhận phạm vi và mức ưu tiên với chủ sở hữu nghiệp vụ",
-        evidence: "CRM Vietravel — thu thập yêu cầu từ Sales, Marketing và Customer Service",
+        evidence: "CRM Vietravel: thu thập yêu cầu từ Sales, Marketing và Customer Service",
       },
       {
         id: "analyze",
@@ -826,7 +521,7 @@ const vi: Content = {
         ],
         outputs: ["Ma trận FIT/GAP", "BRD / SRS", "User story + AC"],
         gate: "Tôi rà soát từng yêu cầu trước khi các bên ký duyệt",
-        evidence: "FPT IS — phân tích FIT/GAP đạt 100% độ chính xác đáp ứng yêu cầu",
+        evidence: "FPT IS: phân tích FIT/GAP đạt 100% độ chính xác đáp ứng yêu cầu",
       },
       {
         id: "design",
@@ -841,7 +536,7 @@ const vi: Content = {
         ],
         outputs: ["Luồng BPMN", "Wireframe", "Ánh xạ dữ liệu & đặc tả API"],
         gate: "Review thiết kế cùng nhà cung cấp và đội phát triển",
-        evidence: "Vietravel — kế hoạch tích hợp CRM, nền tảng Booking và CDP",
+        evidence: "Vietravel: kế hoạch tích hợp CRM, nền tảng Booking và CDP",
       },
       {
         id: "plan",
@@ -856,7 +551,7 @@ const vi: Content = {
         ],
         outputs: ["Task JIRA / ClickUp", "Kế hoạch sprint", "Báo cáo tuần & slide"],
         gate: "Tôi duyệt kế hoạch sprint và mọi change request",
-        evidence: "DR Digital — triển khai Agile, 100% milestone đúng hạn",
+        evidence: "DR Digital: triển khai Agile, 100% milestone đúng hạn",
       },
       {
         id: "build",
@@ -871,7 +566,7 @@ const vi: Content = {
         ],
         outputs: ["Nhật ký làm rõ yêu cầu", "Đánh giá ảnh hưởng thay đổi", "Kế hoạch cập nhật"],
         gate: "Thay đổi phạm vi phải được các bên liên quan phê duyệt",
-        evidence: "Vietravel — phối hợp nhà cung cấp về tùy chỉnh và quản lý thay đổi",
+        evidence: "Vietravel: phối hợp nhà cung cấp về tùy chỉnh và quản lý thay đổi",
       },
       {
         id: "test",
@@ -886,7 +581,7 @@ const vi: Content = {
         ],
         outputs: ["Test case", "Kịch bản UAT", "Báo cáo lỗi"],
         gate: "Người dùng nghiệp vụ chạy UAT và ký nghiệm thu",
-        evidence: "LMS AstraZeneca — 92% người dùng hài lòng trong UAT",
+        evidence: "LMS AstraZeneca: 92% người dùng hài lòng trong UAT",
       },
       {
         id: "launch",
@@ -901,63 +596,10 @@ const vi: Content = {
         ],
         outputs: ["Checklist go-live", "Slide đào tạo", "Release note"],
         gate: "Quyết định go / no-go cùng chủ sở hữu nghiệp vụ",
-        evidence: "FPT IS — go-live và đào tạo cho hệ thống HRM 8.000+ người dùng",
+        evidence: "FPT IS: go-live và đào tạo cho hệ thống HRM 8.000+ người dùng",
       },
     ],
   },
-  agentTeams: [
-    {
-      id: "po",
-      label: "Product Owner",
-      summary: "Biến mục tiêu kinh doanh và phản hồi thành lộ trình và backlog đã ưu tiên.",
-      trigger: "Mục tiêu kinh doanh & phản hồi các bên",
-      lead: "PO Lead Agent",
-      agents: [
-        { name: "Research Agent", detail: "Nghiên cứu thị trường, chân dung khách hàng và đối thủ", tool: "confluence" },
-        { name: "Vision Agent", detail: "Tầm nhìn sản phẩm, phạm vi và tiêu chí thành công", tool: "confluence" },
-        { name: "Backlog Agent", detail: "Chia epic thành user story, xếp hạng theo giá trị nghiệp vụ", tool: "jira" },
-        { name: "Roadmap Agent", detail: "Lộ trình phát hành và release note", tool: "jira" },
-      ],
-      tools: ["confluence", "jira"],
-      output: "Lộ trình & backlog đã ưu tiên",
-      approval: "Tôi thống nhất mức ưu tiên với các bên liên quan",
-    },
-    {
-      id: "ba",
-      label: "Business Analyst",
-      summary: "Biến workshop và tài liệu quy trình thành đặc tả để đội phát triển xây dựng.",
-      trigger: "Workshop & ghi âm cuộc họp",
-      lead: "BA Lead Agent",
-      agents: [
-        { name: "Elicitation Agent", detail: "Biên bản họp, yêu cầu ứng viên và câu hỏi mở", tool: "confluence" },
-        { name: "FIT/GAP Agent", detail: "So sánh yêu cầu với nền tảng mục tiêu", tool: "confluence" },
-        { name: "Spec Writer Agent", detail: "Bản nháp BRD, SRS và URD", tool: "confluence" },
-        { name: "Story Agent", detail: "User story kèm tiêu chí chấp nhận", tool: "jira" },
-        { name: "Modeling Agent", detail: "Luồng BPMN, wireframe và ánh xạ dữ liệu", tool: "drawio" },
-      ],
-      tools: ["confluence", "jira", "drawio"],
-      output: "BRD / SRS / user story",
-      approval: "Tôi rà soát từng yêu cầu trước khi ký duyệt",
-    },
-    {
-      id: "pm",
-      label: "Project Manager",
-      summary: "Giữ kế hoạch, rủi ro và các bên liên quan luôn đồng bộ mỗi tuần.",
-      trigger: "Backlog, cuộc họp & cập nhật từ nhà cung cấp",
-      lead: "PM Lead Agent",
-      agents: [
-        { name: "Minutes Agent", detail: "Biên bản họp kèm hành động và người phụ trách", tool: "tracker" },
-        { name: "Task Sync Agent", detail: "Tạo và theo dõi task trên JIRA / ClickUp", tool: "tracker" },
-        { name: "Status Report Agent", detail: "Báo cáo tuần dự án và slide cho các bên", tool: "tracker" },
-        { name: "Risk Agent", detail: "Đánh giá rủi ro và cập nhật sổ rủi ro", tool: "tracker" },
-        { name: "Change Request Agent", detail: "Ảnh hưởng của thay đổi lên phạm vi, tiến độ, ngân sách", tool: "tracker" },
-        { name: "Go-live Agent", detail: "Checklist sẵn sàng go-live cho các đội", tool: "tracker" },
-      ],
-      tools: ["tracker"],
-      output: "Báo cáo, sổ rủi ro & CR, checklist go-live",
-      approval: "Tôi duyệt kế hoạch, change request và go / no-go",
-    },
-  ],
   experience: [
     {
       company: "Công ty Cổ phần Du lịch Vietravel",

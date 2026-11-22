@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# scroll-craft verification output (screenshots), regenerate with shoot.mjs
+/scrollcraft/lab/

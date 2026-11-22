@@ -12,6 +12,10 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored scroll-craft skill and its engine copy: third-party, kept verbatim.
+    ".claude/**",
+    "public/scrollcraft/**",
+    "scrollcraft/**",
   ]),
 ]);
 
