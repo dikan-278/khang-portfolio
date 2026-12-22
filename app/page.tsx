@@ -2,6 +2,7 @@ import Nav from "@/components/Nav";
 import Hero from "@/components/Hero";
 import WorkedWith from "@/components/WorkedWith";
 import CaseStudies from "@/components/CaseStudies";
+import WorkSamples from "@/components/WorkSamples";
 import AiWorkflow from "@/components/AiWorkflow";
 import Experience from "@/components/Experience";
 import Education from "@/components/Education";
@@ -20,6 +21,7 @@ export default function Home() {
         <WorkedWith />
         <Skills />
         <CaseStudies />
+        <WorkSamples />
         <AiWorkflow />
         <Experience />
         <Education />
